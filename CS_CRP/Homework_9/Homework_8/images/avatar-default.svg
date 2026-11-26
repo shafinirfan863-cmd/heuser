@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#150536" />
+      <stop offset="50%" stop-color="#0d0221" />
+      <stop offset="100%" stop-color="#050112" />
+    </linearGradient>
+
+    <!-- Neon Glow Gradient -->
+    <linearGradient id="cyber-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff2a6d" />
+      <stop offset="50%" stop-color="#05d9e8" />
+      <stop offset="100%" stop-color="#ffb703" />
+    </linearGradient>
+
+    <!-- Visor Gradient -->
+    <linearGradient id="visor-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff2a6d" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#05d9e8" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#00f59b" stop-opacity="0.9" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Base -->
+  <circle cx="120" cy="120" r="115" fill="url(#bg-grad)" stroke="url(#cyber-glow)" stroke-width="4" />
+
+  <!-- Cyber Grid Lines -->
+  <path d="M 30,120 L 210,120" stroke="#05d9e8" stroke-width="0.8" stroke-opacity="0.3" stroke-dasharray="4,4" />
+  <path d="M 120,30 L 120,210" stroke="#05d9e8" stroke-width="0.8" stroke-opacity="0.3" stroke-dasharray="4,4" />
+  <circle cx="120" cy="120" r="85" fill="none" stroke="#ffb703" stroke-width="1" stroke-opacity="0.35" stroke-dasharray="6,4" />
+
+  <!-- Pilot / Creator Silhouette -->
+  <!-- Shoulders & Flight Jacket -->
+  <path d="M 45,215 C 50,175 75,155 120,155 C 165,155 190,175 195,215 Z" fill="#1b1734" stroke="#ff2a6d" stroke-width="2.5" />
+  <path d="M 85,215 L 105,170 L 120,185 L 135,170 L 155,215" fill="none" stroke="#05d9e8" stroke-width="2" />
+  
+  <!-- Neck -->
+  <rect x="106" y="138" width="28" height="20" rx="4" fill="#252147" stroke="#ffb703" stroke-width="1.5" />
+
+  <!-- Head / Helmet -->
+  <ellipse cx="120" cy="98" rx="42" ry="46" fill="#17122b" stroke="#05d9e8" stroke-width="2.5" />
+
+  <!-- Cybernetic HUD Visor -->
+  <path d="M 86,92 C 86,84 96,78 120,78 C 144,78 154,84 154,92 C 154,106 142,112 120,112 C 98,112 86,106 86,92 Z" fill="url(#visor-grad)" />
+  <ellipse cx="120" cy="94" rx="28" ry="4" fill="#ffffff" fill-opacity="0.6" />
+
+  <!-- Ear Comms / Cybernetic Nodes -->
+  <rect x="73" y="90" width="7" height="18" rx="3" fill="#ffb703" />
+  <rect x="160" y="90" width="7" height="18" rx="3" fill="#ffb703" />
+
+  <!-- Cyber Badge Accent -->
+  <polygon points="120,192 126,204 114,204" fill="#00f59b" />
+</svg>

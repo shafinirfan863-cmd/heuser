@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Future Forge | Cyber-Chamber Sector 04</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navigation back to Home Hub -->
+  <nav class="hub-nav-bar" style="position:fixed; top:14px; left:14px; z-index:99999; display:inline-flex; align-items:center; gap:8px; background:rgba(10,15,30,0.9); backdrop-filter:blur(8px); border:1px solid rgba(0,245,155,0.4); border-radius:999px; padding:6px 14px; box-shadow:0 0 15px rgba(0,245,155,0.25); font-family:system-ui,-apple-system,sans-serif; font-size:0.85rem;">
+    <a href="/" style="color:#00f59b; text-decoration:none; font-weight:700; display:inline-flex; align-items:center; gap:4px; letter-spacing:0.5px;">
+      <span>&larr;</span> HUB COMMAND
+    </a>
+    <span style="color:#8ca3c7; font-size:0.75rem;">// HOMEWORK 8</span>
+  </nav>
+
+  <canvas id="cyber-canvas"></canvas>
+
+  <!-- STRICTLY NO HEADER, NO FOOTER, NO NAVBAR -->
+  <main class="sector-wrapper">
+
+    <!-- Unconventional Return Gate -->
+    <a href="index.html" class="cockpit-eject-beacon">
+      <span>&larr; RETURN TO COMMAND DECK</span>
+    </a>
+
+    <!-- Sector Hero Banner (BONUS REQUIREMENT 2) -->
+    <section class="sector-hero-hud">
+      <span class="sector-code-tag">INCUBATOR // SECTOR 04 [BONUS ASPIRATIONS]</span>
+      <h1 class="sector-title">The Future Forge: What I Want to Create</h1>
+      <p class="sector-subtext">
+        Visionary blueprints, engineering ambitions, and human-centered technology projects slated for future development.
+      </p>
+    </section>
+
+    <!-- Aspirations Grid -->
+    <section class="content-cyber-grid">
+
+      <!-- Aspiration 1: Intelligent Agentic Tools -->
+      <article class="cyber-card">
+        <span class="card-status-badge badge-cyan">VISION 01 // AI WORKFLOWS</span>
+        <h2 class="cyber-card-title">Cognitive Coding Companions</h2>
+        <p class="cyber-card-body">
+          I want to engineer intelligent software tools that democratize programming for beginners worldwide. By combining LLMs, visual state graphs, and live interactive feedback loops, I envision learning environments where anyone can turn an abstract thought into running software without intimidating barriers.
+        </p>
+        <div class="tech-tag-row">
+          <span class="tech-pill">AI Agents</span>
+          <span class="tech-pill">EdTech</span>
+          <span class="tech-pill">Human-AI Interaction</span>
+        </div>
+      </article>
+
+      <!-- Aspiration 2: Immersive Indie Games -->
+      <article class="cyber-card">
+        <span class="card-status-badge badge-pink">VISION 02 // GAME DESIGN</span>
+        <h2 class="cyber-card-title">Procedural Narrative Worlds</h2>
+        <p class="cyber-card-body">
+          Building on my procedural combat experiments, I aspire to develop full-scale indie games with living procedural ecosystems, retro-futuristic audio synthesizers, and emergent storylines where every player's moral and tactical choices sculpt unique worlds.
+        </p>
+        <div class="tech-tag-row">
+          <span class="tech-pill">Procedural Worlds</span>
+          <span class="tech-pill">Game Mechanics</span>
+          <span class="tech-pill">Dynamic Audio</span>
+        </div>
+      </article>
+
+      <!-- Aspiration 3: High-Impact Real-World Software -->
+      <article class="cyber-card">
+        <span class="card-status-badge badge-green">VISION 03 // SOCIAL IMPACT</span>
+        <h2 class="cyber-card-title">Community Resource Platforms</h2>
+        <p class="cyber-card-body">
+          I want to create ultra-lightweight, accessible web applications for local communities, animal welfare networks, and student study collectives. Digital platforms that load instantly even on low-bandwidth networks and solve real daily friction.
+        </p>
+        <div class="tech-tag-row">
+          <span class="tech-pill">Accessibility</span>
+          <span class="tech-pill">Civic Tech</span>
+          <span class="tech-pill">High Efficiency</span>
+        </div>
+      </article>
+
+      <!-- Aspiration 4: Mastering Software Architecture -->
+      <article class="cyber-card">
+        <span class="card-status-badge badge-gold">VISION 04 // MASTERY</span>
+        <h2 class="cyber-card-title">Full-Stack Architectural Depth</h2>
+        <p class="cyber-card-body">
+          My aspiration is to evolve into a versatile software engineer who bridges computational theory, mathematical intuition, and practical user interface elegance—architecting scalable systems from the metal up.
+        </p>
+        <div class="tech-tag-row">
+          <span class="tech-pill">Distributed Systems</span>
+          <span class="tech-pill">Full-Stack Depth</span>
+          <span class="tech-pill">Lifelong Craft</span>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Inter-Sector Warp Nexus -->
+    <section class="inter-sector-nexus">
+      <div class="nexus-label">&bull; QUICK-WARP TO ADJACENT STATIONS &bull;</div>
+      <div class="nexus-jump-links">
+        <a href="lore.html" class="nexus-jump-pill">🧭 Operator Lore (Identity) &rarr;</a>
+        <a href="projects.html" class="nexus-jump-pill">⚡ The Workshop (Projects) &rarr;</a>
+        <a href="achievements.html" class="nexus-jump-pill">🏆 Trophy Vault (Achievements) &rarr;</a>
+      </div>
+    </section>
+
+  </main>
+
+  <button id="audio-toggle-btn" class="cockpit-audio-toggle" title="Toggle Cockpit SFX">
+    🔈 SFX: MUTED
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
