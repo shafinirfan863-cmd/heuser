@@ -18,6 +18,8 @@
   --accent-emerald: #10b981;
   --accent-emerald-glow: rgba(16, 185, 129, 0.25);
   --accent-gold: #f59e0b;
+  --accent-amber: #f59e0b;
+  --accent-amber-glow: rgba(245, 158, 11, 0.25);
   --accent-purple: #8b5cf6;
 
   --text-primary: #f8fafc;
@@ -170,6 +172,7 @@ body.hub-body {
 .tag-dot.cyan { background-color: var(--accent-cyan); box-shadow: 0 0 6px var(--accent-cyan); }
 .tag-dot.emerald { background-color: var(--accent-emerald); box-shadow: 0 0 6px var(--accent-emerald); }
 .tag-dot.gold { background-color: var(--accent-gold); box-shadow: 0 0 6px var(--accent-gold); }
+.tag-dot.amber { background-color: var(--accent-amber); box-shadow: 0 0 6px var(--accent-amber); }
 .tag-dot.purple { background-color: var(--accent-purple); box-shadow: 0 0 6px var(--accent-purple); }
 
 /* Main Grid Container */
@@ -185,7 +188,7 @@ body.hub-body {
 
 .hub-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2rem;
 }
 
@@ -241,6 +244,14 @@ body.hub-body {
 .card-api:hover {
   border-color: rgba(16, 185, 129, 0.4);
   box-shadow: 0 16px 36px -10px var(--accent-emerald-glow);
+}
+
+.card-embedded .card-glow-edge {
+  background: linear-gradient(90deg, transparent, var(--accent-amber), transparent);
+}
+.card-embedded:hover {
+  border-color: rgba(245, 158, 11, 0.4);
+  box-shadow: 0 16px 36px -10px var(--accent-amber-glow);
 }
 
 .card-header-row {
@@ -350,6 +361,17 @@ body.hub-body {
   background: var(--accent-emerald);
   color: #03150e;
   box-shadow: 0 4px 18px rgba(16, 185, 129, 0.4);
+}
+
+.btn-embedded {
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--accent-amber);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+.btn-embedded:hover {
+  background: var(--accent-amber);
+  color: #1a1003;
+  box-shadow: 0 4px 18px rgba(245, 158, 11, 0.4);
 }
 
 /* Footer Architecture */
@@ -563,6 +585,9 @@ body.hub-body {
 @media (max-width: 768px) {
   .hub-header {
     padding: 3rem 1rem 1.8rem;
+  }
+  .hub-grid {
+    grid-template-columns: 1fr;
   }
   .hub-card {
     padding: 1.6rem;

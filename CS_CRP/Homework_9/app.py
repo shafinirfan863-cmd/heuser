@@ -1,11 +1,12 @@
 """
-Heuser College CS CRP — Homework 9: Your Own Web Server on Render
+Heuser College CS CRP — Multi-Service Web Server
 Platform backend built with Python Flask.
 Serves:
   - /          : Home page with navigation to all components
   - /game      : Interactive Homework 6 virtual pet game
   - /portfolio : Unconventional Homework 8 cyber-chamber portfolio
   - /api       : Live data Holographic API Explorer (PokeAPI + Advice Slip API)
+  - /embedded  : Homework 10 Project 6: ADC Live Sensor Scope and Noise Filter
   - /Homework_7: Link to deployed Homework 7 GitHub Pages site
   - 404        : Custom sci-fi themed error page
 """
@@ -21,6 +22,7 @@ app = Flask(__name__)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 GAME_DIR = os.path.join(BASE_DIR, 'Homework_6')
 PORTFOLIO_DIR = os.path.join(BASE_DIR, 'Homework_8')
+EMBEDDED_DIR = os.path.join(BASE_DIR, 'embedded')
 
 # Fallback in case folders are named game / portfolio
 if not os.path.exists(GAME_DIR) and os.path.exists(os.path.join(BASE_DIR, 'game')):
@@ -117,6 +119,27 @@ def api_explorer():
     return render_template('api.html')
 
 
+@app.route('/embedded')
+def embedded_redirect():
+    """Redirect /embedded to /embedded/ so relative asset paths resolve correctly."""
+    return redirect('/embedded/')
+
+
+@app.route('/embedded/')
+def embedded():
+    """
+    Route 5: Homework 10 Project 6 Embedded
+    Serves the ADC Live Sensor Scope and Noise Filter page.
+    """
+    return send_from_directory(EMBEDDED_DIR, 'index.html')
+
+
+@app.route('/embedded/<path:filename>')
+def embedded_assets(filename):
+    """Serve CSS, JS, PNG, SVG, and media assets for Homework 10."""
+    return send_from_directory(EMBEDDED_DIR, filename)
+
+
 # ==============================================================================
 # COMPATIBILITY & EXTERNAL LINKS (Requirement 4)
 # ==============================================================================
@@ -143,6 +166,13 @@ def hw6_alias():
 def hw8_alias():
     """Convenience redirect for direct Homework_8 paths."""
     return redirect('/portfolio/')
+
+
+@app.route('/Homework_10')
+@app.route('/Homework_10/')
+def hw10_alias():
+    """Convenience redirect for direct Homework_10 paths."""
+    return redirect('/embedded/')
 
 
 # ==============================================================================

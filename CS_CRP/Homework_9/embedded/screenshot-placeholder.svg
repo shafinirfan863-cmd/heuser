@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1329" />
+      <stop offset="50%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#070c18" />
+    </linearGradient>
+    <linearGradient id="gridGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.1" />
+    </linearGradient>
+    <linearGradient id="chipGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="goldGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#fbbf24" />
+    </linearGradient>
+    <filter id="glowEffect" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="500" fill="url(#bgGrad)" rx="16" />
+
+  <!-- Grid Pattern Overlay -->
+  <g opacity="0.15" stroke="#f59e0b" stroke-width="1">
+    <line x1="50" y1="0" x2="50" y2="500" stroke-dasharray="4,4" />
+    <line x1="150" y1="0" x2="150" y2="500" stroke-dasharray="4,4" />
+    <line x1="250" y1="0" x2="250" y2="500" stroke-dasharray="4,4" />
+    <line x1="350" y1="0" x2="350" y2="500" stroke-dasharray="4,4" />
+    <line x1="450" y1="0" x2="450" y2="500" stroke-dasharray="4,4" />
+    <line x1="550" y1="0" x2="550" y2="500" stroke-dasharray="4,4" />
+    <line x1="650" y1="0" x2="650" y2="500" stroke-dasharray="4,4" />
+    <line x1="750" y1="0" x2="750" y2="500" stroke-dasharray="4,4" />
+    <line x1="850" y1="0" x2="850" y2="500" stroke-dasharray="4,4" />
+    
+    <line x1="0" y1="50" x2="900" y2="50" stroke-dasharray="4,4" />
+    <line x1="0" y1="150" x2="900" y2="150" stroke-dasharray="4,4" />
+    <line x1="0" y1="250" x2="900" y2="250" stroke-dasharray="4,4" />
+    <line x1="0" y1="350" x2="900" y2="350" stroke-dasharray="4,4" />
+    <line x1="0" y1="450" x2="900" y2="450" stroke-dasharray="4,4" />
+  </g>
+
+  <!-- Outer Border Frame -->
+  <rect x="20" y="20" width="860" height="460" rx="12" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-opacity="0.3" stroke-dasharray="8,6" />
+
+  <!-- ESP32 Board Representation Centerpiece -->
+  <g transform="translate(325, 75)">
+    <!-- Circuit PCB -->
+    <rect x="0" y="0" width="250" height="200" rx="10" fill="url(#chipGrad)" stroke="#38bdf8" stroke-width="2" filter="url(#glowEffect)" opacity="0.9" />
+    
+    <!-- ESP32 Metal Can / RF Shield -->
+    <rect x="35" y="45" width="120" height="110" rx="6" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
+    <text x="95" y="95" fill="#f8fafc" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="bold" text-anchor="middle">ESP32-WROOM</text>
+    <text x="95" y="115" fill="#38bdf8" font-family="'JetBrains Mono', monospace" font-size="11" text-anchor="middle">Wi-Fi + BT SoC</text>
+
+    <!-- Antenna Pattern -->
+    <path d="M 170 60 L 225 60 L 225 75 L 185 75 L 185 90 L 225 90 L 225 105 L 185 105 L 185 120 L 225 120" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" />
+
+    <!-- Status LEDs -->
+    <circle cx="25" cy="25" r="4" fill="#ef4444" />
+    <circle cx="40" cy="25" r="4" fill="#10b981" filter="url(#glowEffect)" />
+    
+    <!-- Micro-controller Pins (Left & Right) -->
+    <g fill="#cbd5e1">
+      <rect x="-8" y="30" width="8" height="6" rx="1" />
+      <rect x="-8" y="45" width="8" height="6" rx="1" />
+      <rect x="-8" y="60" width="8" height="6" rx="1" />
+      <rect x="-8" y="75" width="8" height="6" rx="1" />
+      <rect x="-8" y="90" width="8" height="6" rx="1" />
+      <rect x="-8" y="105" width="8" height="6" rx="1" />
+      <rect x="-8" y="120" width="8" height="6" rx="1" />
+      <rect x="-8" y="135" width="8" height="6" rx="1" />
+      <rect x="-8" y="150" width="8" height="6" rx="1" />
+      <rect x="-8" y="165" width="8" height="6" rx="1" />
+
+      <rect x="250" y="30" width="8" height="6" rx="1" />
+      <rect x="250" y="45" width="8" height="6" rx="1" />
+      <rect x="250" y="60" width="8" height="6" rx="1" />
+      <rect x="250" y="75" width="8" height="6" rx="1" />
+      <rect x="250" y="90" width="8" height="6" rx="1" />
+      <rect x="250" y="105" width="8" height="6" rx="1" />
+      <rect x="250" y="120" width="8" height="6" rx="1" />
+      <rect x="250" y="135" width="8" height="6" rx="1" />
+      <rect x="250" y="150" width="8" height="6" rx="1" />
+      <rect x="250" y="165" width="8" height="6" rx="1" />
+    </g>
+  </g>
+
+  <!-- Wi-Fi Signal Waves Radiating from ESP32 -->
+  <g transform="translate(550, 160)" stroke="#f59e0b" fill="none" stroke-linecap="round" filter="url(#glowEffect)">
+    <path d="M 15 -15 A 25 25 0 0 1 15 15" stroke-width="2.5" opacity="0.6" />
+    <path d="M 28 -28 A 45 45 0 0 1 28 28" stroke-width="3" opacity="0.8" />
+    <path d="M 42 -42 A 65 65 0 0 1 42 42" stroke-width="3.5" opacity="1" />
+  </g>
+
+  <!-- Wokwi Simulation Gateway Tag -->
+  <g transform="translate(450, 310)">
+    <rect x="-160" y="-18" width="320" height="36" rx="18" fill="rgba(245, 158, 11, 0.12)" stroke="#f59e0b" stroke-width="1.5" />
+    <circle cx="-135" cy="0" r="5" fill="#f59e0b" filter="url(#glowEffect)" />
+    <text x="0" y="5" fill="#f59e0b" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" text-anchor="middle">
+      WOKWI-GUEST WI-FI GATEWAY
+    </text>
+  </g>
+
+  <!-- Primary Placeholder Label -->
+  <text x="450" y="375" fill="#f8fafc" font-family="'Plus Jakarta Sans', sans-serif" font-size="22" font-weight="700" text-anchor="middle">
+    Project Simulation Screenshot Placeholder
+  </text>
+
+  <!-- Explanatory Subtitle -->
+  <text x="450" y="405" fill="#94a3b8" font-family="'Plus Jakarta Sans', sans-serif" font-size="14" text-anchor="middle">
+    Capture your Wokwi running simulation window and replace this image with your live project capture.
+  </text>
+  <text x="450" y="430" fill="#64748b" font-family="'JetBrains Mono', monospace" font-size="12" text-anchor="middle">
+    File path: /embedded/screenshot-placeholder.svg &bull; No simulated hardware results fabricated
+  </text>
+</svg>
