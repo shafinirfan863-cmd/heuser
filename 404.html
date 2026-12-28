@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 Sector Not Found | Heuser Platform</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body class="hub-body">
+
+  <div class="ambient-glow glow-top" style="background: radial-gradient(circle, rgba(244, 63, 94, 0.3) 0%, transparent 70%);"></div>
+
+  <main class="error-page-wrapper">
+    <div class="error-badge">STATUS // 404 RESOURCE_UNAVAILABLE</div>
+    <div class="error-glitch-code">404</div>
+    <h1 class="error-title">Coordinates Not Found in Orbit</h1>
+    <p class="error-desc">
+      The path or sector you requested (<code>{{ path if path else 'unknown' }}</code>) does not correspond to an active service on this server. Please return to the central command hub or select an established sector below.
+    </p>
+
+    <div class="error-actions-group">
+      <a href="/" class="btn-return-home">
+        <span>&larr;</span> Return to Home Hub
+      </a>
+      <a href="/game" class="btn-secondary-link">&#x1F43E; Play Game</a>
+      <a href="/portfolio" class="btn-secondary-link">&#x26A1; View Portfolio</a>
+      <a href="/api" class="btn-secondary-link">&#x2728; API Explorer</a>
+      <a href="/embedded" class="btn-secondary-link">&#x1F4C8; ADC Scope</a>
+    </div>
+  </main>
+
+</body>
+</html>
