@@ -3,144 +3,370 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Heuser Web Hub | Shafin's Multi-Service Platform</title>
-  <link rel="stylesheet" href="/static/css/style.css">
+  <title>Homework 10 Project 6 | ADC Live Sensor Scope &amp; Noise Filter</title>
+  <link rel="stylesheet" href="/embedded/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 </head>
-<body class="hub-body">
+<body class="embedded-body">
 
-  <!-- Background Ambient Glow Gradients -->
+  <!-- Ambient Glow Backgrounds -->
   <div class="ambient-glow glow-top"></div>
   <div class="ambient-glow glow-bottom"></div>
 
-  <!-- Header Section -->
-  <header class="hub-header">
-    <div class="brand-badge">
-      <span class="status-dot"></span>
-      <span>CS CRP &bull; HEUSER COLLEGE &bull; HOMEWORK 9</span>
+  <!-- Navigation Bar -->
+  <nav class="nav-bar">
+    <div class="nav-brand">
+      <div class="nav-badge">
+        <span class="nav-pulse-dot"></span>
+        <span>CS CRP &bull; HOMEWORK 10 &bull; PROJECT 6</span>
+      </div>
     </div>
-    <h1 class="hub-title">Shafin's Web Platform</h1>
-    <p class="hub-subtitle">
-      A unified Python Flask backend server deployed on Render, connecting interactive web applications, unconventional portfolio architecture, and live REST API telemetry.
+    <a href="/" class="back-home-btn" id="backHomeBtn">
+      <span>&larr;</span>
+      <span>Back to Home</span>
+    </a>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="badge-tag">
+      <span>&#x1F4C8; EMBEDDED SYSTEMS &bull; ESP32 ADC1 TELEMETRY</span>
+    </div>
+    <h1 class="page-title">ADC Live Sensor Scope and Noise Filter</h1>
+    <p class="page-subtitle">
+      An ESP32 multi-channel analog sensing bench reading a 2-axis joystick, LDR photoresistor, NTC temperature sensor, and potentiometer &mdash; featuring calibrated millivolt conversion, rolling-average noise filtering, joystick dead zones, and live Serial Plotter graphs.
     </p>
 
-    <!-- Telemetry Badges -->
-    <div class="telemetry-tags">
-      <span class="tag-pill"><strong class="tag-dot cyan"></strong> Python Flask 3</span>
-      <span class="tag-pill"><strong class="tag-dot emerald"></strong> Render Cloud Service</span>
-      <span class="tag-pill"><strong class="tag-dot gold"></strong> 4 Dedicated Routes</span>
-      <span class="tag-pill"><strong class="tag-dot purple"></strong> Live REST API</span>
+    <!-- Telemetry Pills -->
+    <div class="telemetry-row">
+      <div class="telemetry-pill">
+        <strong class="dot amber"></strong>
+        <span>ESP32-WROOM-32</span>
+      </div>
+      <div class="telemetry-pill">
+        <strong class="dot cyan"></strong>
+        <span>5 ADC1 Sensor Channels</span>
+      </div>
+      <div class="telemetry-pill">
+        <strong class="dot emerald"></strong>
+        <span>Calibrated mV &amp; Rolling Filter</span>
+      </div>
+      <div class="telemetry-pill">
+        <strong class="dot violet"></strong>
+        <span>Live Serial Plotter Graphs</span>
+      </div>
     </div>
   </header>
 
-  <!-- Main Navigation Gateway Grid (The Three Primary Destinations) -->
-  <main class="hub-main-container">
-    <div class="hub-grid">
+  <!-- Main Content Layout -->
+  <main class="main-container">
 
-      <!-- Card 1: Homework 6 Game -->
-      <article class="hub-card card-game">
-        <div class="card-glow-edge"></div>
-        <div class="card-header-row">
-          <span class="card-icon">&#x1F43E;</span>
-          <span class="card-category">HOMEWORK 6 &bull; GAME</span>
+    <!-- Prominent Wokwi Public Project CTA -->
+    <section class="wokwi-cta-box">
+      <h2 class="wokwi-cta-title">Live Wokwi ESP32 Simulation</h2>
+      <p class="wokwi-cta-desc">
+        Open the interactive ESP32 circuit in Wokwi to move the analog joystick, sweep the potentiometer, adjust light and temperature sensors, and observe live raw vs. filtered waveforms in the Serial Plotter.
+      </p>
+
+      <a href="https://wokwi.com/projects/484657495877570561" id="wokwiBtn" class="wokwi-btn-large" target="_blank" rel="noopener noreferrer">
+        <span>&#x26A1; Open Wokwi Project Simulation</span>
+        <span class="wokwi-btn-badge">PROJECT #484657495877570561</span>
+      </a>
+
+      <div class="wokwi-url-note">
+        Direct URL: <code>https://wokwi.com/projects/484657495877570561</code>
+      </div>
+    </section>
+
+    <!-- Row 1: Project Explanation & Parts List -->
+    <div class="content-grid">
+
+      <article class="detail-card">
+        <div class="card-heading-row">
+          <div class="card-icon-badge">&#x1F4DD;</div>
+          <div class="card-header-text">
+            <h3>Project Explanation</h3>
+            <span>Architecture &amp; Signal Pipeline</span>
+          </div>
         </div>
-        <h2 class="card-title">Mochi's Pet Care</h2>
-        <p class="card-description">
-          An interactive real-time virtual pet simulation. Balance hunger, happiness, and energy with action cooldowns and decay timers to keep Mochi thriving.
+        <div class="explanation-quote">
+          &ldquo;This Homework 10 Project 6 build turns an ESP32 into a five-channel ADC live sensor scope and noise filter. It samples an analog joystick (X and Y axes), an LDR light sensor, an NTC temperature sensor, and a potentiometer on dedicated ADC1 pins. Raw 12-bit readings are converted into calibrated millivolts, smoothed with a rolling-average filter, and stabilized with joystick dead zones before streaming to the Serial Plotter.&rdquo;
+        </div>
+        <p class="card-body-note">
+          Using ADC1 channels ensures consistent sampling accuracy on the ESP32 even when Wi-Fi peripherals are active, and lets you inspect the trade-off between raw sensor responsiveness and filtered stability directly on live graphs.
         </p>
-        <div class="card-meta">
-          <span class="meta-item">&#x23F1; Real-Time Ticker</span>
-          <span class="meta-item">&#x26A1; Cooldown Engine</span>
-          <span class="meta-item">&#x1F356; Stat Logic</span>
-        </div>
-        <a href="/game" class="card-action-btn btn-game">
-          <span>Launch Game</span>
-          <span class="btn-arrow">&rarr;</span>
-        </a>
       </article>
 
-      <!-- Card 2: Homework 8 Portfolio -->
-      <article class="hub-card card-portfolio">
-        <div class="card-glow-edge"></div>
-        <div class="card-header-row">
-          <span class="card-icon">&#x26A1;</span>
-          <span class="card-category">HOMEWORK 8 &bull; PORTFOLIO</span>
+      <article class="detail-card">
+        <div class="card-heading-row">
+          <div class="card-icon-badge">&#x1F50C;</div>
+          <div class="card-header-text">
+            <h3>Hardware &amp; Wokwi Components</h3>
+            <span>Actual Circuit Bill of Materials</span>
+          </div>
         </div>
-        <h2 class="card-title">Cyber-Chamber Portfolio</h2>
-        <p class="card-description">
-          An unconventional sci-fi command-deck portfolio completely eliminating standard navigation bars in favor of modular reactor pods, particle canvas, and audio synthesis.
-        </p>
-        <div class="card-meta">
-          <span class="meta-item">&#x1F3A8; Particle Canvas</span>
-          <span class="meta-item">&#x1F50A; Web Audio FX</span>
-          <span class="meta-item">&#x1F680; HW 7 Warp Gate</span>
-        </div>
-        <a href="/portfolio" class="card-action-btn btn-portfolio">
-          <span>Enter Portfolio</span>
-          <span class="btn-arrow">&rarr;</span>
-        </a>
-      </article>
-
-      <!-- Card 3: Homework 9 API Explorer -->
-      <article class="hub-card card-api">
-        <div class="card-glow-edge"></div>
-        <div class="card-header-row">
-          <span class="card-icon">&#x2728;</span>
-          <span class="card-category">HOMEWORK 9 &bull; LIVE API</span>
-        </div>
-        <h2 class="card-title">Holo-Deck API Explorer</h2>
-        <p class="card-description">
-          A live data explorer transforming raw Pokémon telemetry into interactive 3D holographic battle cards. Features real-time search, elemental filtering, and stat visualizers.
-        </p>
-        <div class="card-meta">
-          <span class="meta-item">&#x1F4E1; PokeAPI Telemetry</span>
-          <span class="meta-item">&#x1F50D; Real-Time Search</span>
-          <span class="meta-item">&#x1F4CA; 3D Holo Cards</span>
-        </div>
-        <a href="/api" class="card-action-btn btn-api">
-          <span>Explore Live API</span>
-          <span class="btn-arrow">&rarr;</span>
-        </a>
+        <ul class="parts-list">
+          <li class="part-item">
+            <span class="part-bullet">&#9670;</span>
+            <div class="part-info">
+              <strong>ESP32 DevKit (ESP32-WROOM-32)</strong>
+              <span>12-bit SAR ADC (0&ndash;4095 raw counts), 3.3 V logic, hardware eFuse calibration</span>
+            </div>
+          </li>
+          <li class="part-item">
+            <span class="part-bullet">&#9670;</span>
+            <div class="part-info">
+              <strong>Analog Joystick Module (X / Y)</strong>
+              <span>Dual-axis potentiometer stick providing horizontal and vertical position voltages</span>
+            </div>
+          </li>
+          <li class="part-item">
+            <span class="part-bullet">&#9670;</span>
+            <div class="part-info">
+              <strong>LDR Photoresistor Module</strong>
+              <span>Light-dependent resistor voltage divider tracking ambient brightness changes</span>
+            </div>
+          </li>
+          <li class="part-item">
+            <span class="part-bullet">&#9670;</span>
+            <div class="part-info">
+              <strong>NTC Temperature Sensor</strong>
+              <span>Negative temperature coefficient thermistor divider for analog thermal telemetry</span>
+            </div>
+          </li>
+          <li class="part-item">
+            <span class="part-bullet">&#9670;</span>
+            <div class="part-info">
+              <strong>Potentiometer</strong>
+              <span>Manual rotary voltage divider for smooth full-scale sweep and filter response testing</span>
+            </div>
+          </li>
+        </ul>
       </article>
 
     </div>
-  </main>
 
-  <!-- Architectural Information Panel -->
-  <footer class="hub-footer">
-    <div class="footer-card">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h3 class="footer-col-title">Route Map</h3>
-          <ul class="footer-links">
-            <li><a href="/"><code>/</code> &mdash; Home Hub</a></li>
-            <li><a href="/game"><code>/game</code> &mdash; Homework 6 Game</a></li>
-            <li><a href="/portfolio"><code>/portfolio</code> &mdash; Homework 8 Portfolio</a></li>
-            <li><a href="/api"><code>/api</code> &mdash; Live Data API Explorer</a></li>
-          </ul>
+    <!-- Row 2: Full-Width Actual Circuit Pin Table -->
+    <section class="detail-card">
+      <div class="card-heading-row">
+        <div class="card-icon-badge">&#x1F4CC;</div>
+        <div class="card-header-text">
+          <h3>Actual Circuit Pin Mapping</h3>
+          <span>ESP32 ADC1 Wiring Specification (Matches plan.txt)</span>
         </div>
-        <div class="footer-col">
-          <h3 class="footer-col-title">Deployment Target</h3>
-          <p class="footer-text">
-            Configured for <strong>Render Web Services</strong> free tier with Gunicorn production WSGI, automated PORT binding, and zero leaked credentials.
+      </div>
+
+      <div class="table-wrapper">
+        <table class="pin-table">
+          <thead>
+            <tr>
+              <th>Sensor / Signal</th>
+              <th>ESP32 Pin</th>
+              <th>ADC1 Channel</th>
+              <th>Hardware Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Analog Joystick &mdash; X Axis (HORZ)</strong></td>
+              <td><span class="pin-badge">GPIO34</span></td>
+              <td><code>ADC1_CH6</code></td>
+              <td>Input-only pin; no internal pull-up or pull-down resistors</td>
+            </tr>
+            <tr>
+              <td><strong>Analog Joystick &mdash; Y Axis (VERT)</strong></td>
+              <td><span class="pin-badge">GPIO35</span></td>
+              <td><code>ADC1_CH7</code></td>
+              <td>Input-only pin; no internal pull-up or pull-down resistors</td>
+            </tr>
+            <tr>
+              <td><strong>LDR Light Sensor (AO / Signal)</strong></td>
+              <td><span class="pin-badge">GPIO32</span></td>
+              <td><code>ADC1_CH4</code></td>
+              <td>Analog light intensity voltage divider input</td>
+            </tr>
+            <tr>
+              <td><strong>NTC Temperature Sensor (Signal)</strong></td>
+              <td><span class="pin-badge">GPIO33</span></td>
+              <td><code>ADC1_CH5</code></td>
+              <td>Analog thermistor voltage divider input</td>
+            </tr>
+            <tr>
+              <td><strong>Potentiometer (SIG / Wiper)</strong></td>
+              <td><span class="pin-badge">GPIO36</span></td>
+              <td><code>ADC1_CH0 (VP)</code></td>
+              <td>Input-only pin; manual analog sweep from 0 to 3.3 V</td>
+            </tr>
+            <tr>
+              <td><strong>Power &amp; Ground Rails</strong></td>
+              <td><span class="pin-badge power">3V3 / GND</span></td>
+              <td><code>Power Bus</code></td>
+              <td>Shared reference across all sensors</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pin-safety-note">
+        <strong>&#x26A0;&#xFE0F; Voltage Safety:</strong> ESP32 ADC pins are <strong>3.3 V logic only</strong>. Do not feed 5 V sensor outputs directly into <code>GPIO32</code>&ndash;<code>GPIO36</code>. Complete circuit documentation is saved in <code>plan.txt</code>.
+      </div>
+    </section>
+
+    <!-- Row 3: Four Core Technical Explanations -->
+    <section class="section-block">
+      <div class="section-heading">
+        <h2>How the Signal Processing &amp; Scope Work</h2>
+        <p>Four key embedded concepts demonstrated in Project 6</p>
+      </div>
+
+      <div class="concepts-grid">
+
+        <article class="detail-card concept-card accent-amber">
+          <div class="card-heading-row">
+            <div class="card-icon-badge">&#x26A1;</div>
+            <div class="card-header-text">
+              <h3>Calibrated Millivolt Readings</h3>
+              <span>ESP32 eFuse Calibration</span>
+            </div>
+          </div>
+          <p class="concept-text">
+            Raw 12-bit ESP32 ADC counts (<code>0</code>&ndash;<code>4095</code>) are slightly non-linear and vary slightly between individual chips. By calling <code>analogReadMilliVolts(pin)</code> (typically with <code>ADC_11db</code> attenuation), the ESP32 applies factory calibration curves stored in eFuse to report accurate voltage directly in millivolts (<code>mV</code>) instead of uncalibrated steps.
           </p>
+          <div class="code-callout">
+            <code>int mv = analogReadMilliVolts(pin); // calibrated mV</code>
+          </div>
+        </article>
+
+        <article class="detail-card concept-card accent-cyan">
+          <div class="card-heading-row">
+            <div class="card-icon-badge">&#x1F30A;</div>
+            <div class="card-header-text">
+              <h3>Rolling-Average Noise Filtering</h3>
+              <span>Circular Buffer Smoothing</span>
+            </div>
+          </div>
+          <p class="concept-text">
+            Breadboard wiring, power-rail ripple, and ADC quantization introduce small random spikes on analog readings. A rolling-average (moving-average) filter keeps a circular buffer of the last <code>N</code> samples per channel, outputting their mean to suppress high-frequency jitter while preserving real sensor motion. Larger <code>N</code> values look smoother but introduce slightly more response lag.
+          </p>
+          <div class="code-callout">
+            <code>sum = sum - buf[idx] + sample; avg = sum / N;</code>
+          </div>
+        </article>
+
+        <article class="detail-card concept-card accent-emerald">
+          <div class="card-heading-row">
+            <div class="card-icon-badge">&#x1F3AE;</div>
+            <div class="card-header-text">
+              <h3>Joystick Dead Zones</h3>
+              <span>Center Drift Elimination</span>
+            </div>
+          </div>
+          <p class="concept-text">
+            Due to mechanical spring tolerances and minor electrical noise, a released analog joystick rarely returns to an exact fixed center voltage (nominally around the midpoint of a 3.3 V rail, ~1650 mV). Applying a dead zone band around the resting center clamps tiny fluctuations to <code>0</code> so menus, motors, or games do not experience phantom drift.
+          </p>
+          <div class="code-callout">
+            <code>offset = (abs(val - center) &lt;= deadZone) ? 0 : (val - center);</code>
+          </div>
+        </article>
+
+        <article class="detail-card concept-card accent-violet">
+          <div class="card-heading-row">
+            <div class="card-icon-badge">&#x1F4CA;</div>
+            <div class="card-header-text">
+              <h3>Live Serial Plotter Graphs</h3>
+              <span>Real-Time Waveform Telemetry</span>
+            </div>
+          </div>
+          <p class="concept-text">
+            The ESP32 streams structured, labeled numeric readings over USB <code>Serial</code> (commonly at <code>115200</code> baud). Opening the Arduino or Wokwi Serial Plotter turns each label into a live color-coded trace, letting you compare raw vs. filtered waveforms and watch joystick X/Y, LDR, NTC, and potentiometer changes in real time.
+          </p>
+          <div class="code-callout">
+            <code>raw:...,filtered:...,joyX:...,joyY:...,ldr:...,ntc:...,pot:...</code>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Row 4: Development Milestones -->
+    <section class="detail-card">
+      <div class="card-heading-row">
+        <div class="card-icon-badge">&#x1F3AF;</div>
+        <div class="card-header-text">
+          <h3>Development Milestones</h3>
+          <span>Project 6 Execution Flow</span>
         </div>
-        <div class="footer-col">
-          <h3 class="footer-col-title">Server Status</h3>
-          <div class="server-status-box">
-            <span class="status-pulse"></span>
-            <span>Server Active &bull; Host: <code>0.0.0.0</code></span>
+      </div>
+      <div class="milestones-list">
+        <div class="milestone-step">
+          <div class="milestone-title">Milestone 1 &ndash; Circuit &amp; ADC1 Pin Setup</div>
+          <div class="milestone-desc">Wire the ESP32 to joystick X (<code>GPIO34</code>), joystick Y (<code>GPIO35</code>), LDR (<code>GPIO32</code>), NTC (<code>GPIO33</code>), and potentiometer (<code>GPIO36</code>) using shared <code>3V3</code> and <code>GND</code> rails.</div>
+        </div>
+        <div class="milestone-step">
+          <div class="milestone-title">Milestone 2 &ndash; Calibration, Filtering &amp; Dead Zones</div>
+          <div class="milestone-desc">Read calibrated millivolts with <code>analogReadMilliVolts()</code>, apply a circular-buffer rolling average to reduce noise, and clamp resting joystick drift inside the dead zone.</div>
+        </div>
+        <div class="milestone-step">
+          <div class="milestone-title">Milestone 3 &ndash; Serial Plotter &amp; Verification Capture</div>
+          <div class="milestone-desc">Stream labeled telemetry for live Serial Plotter graphing in Wokwi, verify sensor responses interactively, and save your real simulation screenshot to <code>embedded/screenshot.jpg</code>.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshot Section using embedded/screenshot.jpg -->
+    <section class="screenshot-section">
+      <div class="card-heading-row" style="margin-bottom: 0.4rem;">
+        <div class="card-icon-badge">&#x1F5BC;&#xFE0F;</div>
+        <div class="card-header-text">
+          <h3>Simulation &amp; Circuit Screenshot</h3>
+          <span>Verified Wokwi Capture &bull; embedded/screenshot.jpg</span>
+        </div>
+      </div>
+      <p class="card-body-note">
+        Real capture of the running Wokwi simulation showing the ESP32 circuit wired to the analog joystick, LDR, NTC temperature sensor, and potentiometer alongside live Serial Plotter waveforms.
+      </p>
+
+      <figure class="screenshot-figure">
+        <div class="screenshot-container">
+          <img
+            src="/embedded/screenshot.jpg"
+            alt="Running Wokwi ESP32 ADC Live Sensor Scope simulation showing the joystick, LDR, NTC temperature sensor, potentiometer, and live Serial Plotter graph"
+            id="projectScreenshot"
+          >
+          <div class="screenshot-missing" id="screenshotMissing" hidden>
+            <div class="missing-icon">&#x1F4F7;</div>
+            <h4>Screenshot Unavailable</h4>
+            <p>
+              Could not load <code>embedded/screenshot.jpg</code>. Verify the file exists inside
+              <code>CS_CRP/Homework_9/embedded/</code> and refresh this page.
+            </p>
           </div>
         </div>
-      </div>
-      <div class="footer-bottom-bar">
-        <span>CS CRP Course &bull; Heuser College &bull; Academic Year 2026</span>
-        <span>Repository: <a href="https://github.com/shafinirfan863-cmd/heuser" target="_blank" rel="noopener">shafinirfan863-cmd/heuser</a></span>
-      </div>
+        <figcaption class="screenshot-caption">
+          <span>Wokwi ESP32 ADC Live Sensor Scope simulation with analog joystick, LDR, NTC thermistor, potentiometer, and live Serial Plotter traces (<code>JoystickX</code>, <code>JoystickY</code>, <code>Light</code>, <code>Temperature</code>, <code>Pot</code>).</span>
+          <a href="/" class="caption-home-link">&larr; Back to Home</a>
+        </figcaption>
+      </figure>
+    </section>
+
+  </main>
+
+  <!-- Page Footer -->
+  <footer class="page-footer">
+    <div class="footer-content">
+      <div>CS CRP Course &bull; Heuser College &bull; Homework 10 Project 6: ADC Live Sensor Scope and Noise Filter</div>
+      <ul class="footer-bottom-links">
+        <li><a href="/">Home Hub</a></li>
+        <li><a href="/game">Homework 6 Game</a></li>
+        <li><a href="/portfolio">Homework 8 Portfolio</a></li>
+        <li><a href="/api">Homework 9 API</a></li>
+        <li><a href="/embedded">Homework 10 ADC Scope</a></li>
+      </ul>
     </div>
   </footer>
 
+  <script src="/embedded/script.js"></script>
 </body>
 </html>
