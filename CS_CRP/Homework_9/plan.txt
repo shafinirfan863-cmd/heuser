@@ -1,0 +1,100 @@
+================================================================================
+HOMEWORK 10 — PROJECT 6: ADC LIVE SENSOR SCOPE AND NOISE FILTER
+Circuit & Technical Plan (plan.txt)
+================================================================================
+
+Student / Course : Shafin — CS CRP, Heuser College
+Platform Route   : /embedded (served by Flask app in CS_CRP/Homework_9/app.py)
+Wokwi Project    : https://wokwi.com/projects/484657495877570561
+Screenshot Path  : embedded/screenshot.jpg
+                   (Real Wokwi simulation capture saved by student)
+
+--------------------------------------------------------------------------------
+1. PROJECT OVERVIEW
+--------------------------------------------------------------------------------
+This project uses an ESP32-WROOM-32 development board to sample five analog
+sensors simultaneously using ADC1 channels. It converts raw 12-bit readings
+(0-4095) into factory-calibrated millivolts (mV), smooths electrical noise with
+a rolling-average filter, stabilizes the analog joystick center position using
+a dead zone, and streams labeled values to the Serial Plotter for live waveform
+comparison and inspection.
+
+--------------------------------------------------------------------------------
+2. COMPONENTS
+--------------------------------------------------------------------------------
+- ESP32 DevKit (ESP32-WROOM-32, 12-bit SAR ADC, 3.3 V logic)
+- Analog Joystick Module (2-axis X/Y potentiometers)
+- LDR Photoresistor Module (ambient light intensity sensor)
+- NTC Thermistor Temperature Sensor (analog temperature divider)
+- Potentiometer (manual analog voltage sweep / test input)
+- Shared 3V3 and GND power rails (Wokwi virtual breadboard wiring)
+
+--------------------------------------------------------------------------------
+3. ACTUAL CIRCUIT & ESP32 PIN MAPPING (ADC1)
+--------------------------------------------------------------------------------
+Component / Signal              | ESP32 Pin | ADC1 Channel | Notes
+--------------------------------|-----------|--------------|------------------
+Analog Joystick X-axis (HORZ)   | GPIO34    | ADC1_CH6     | Input-only pin
+Analog Joystick Y-axis (VERT)   | GPIO35    | ADC1_CH7     | Input-only pin
+LDR Light Sensor (AO / signal)  | GPIO32    | ADC1_CH4     | Analog input
+NTC Temperature Sensor (signal) | GPIO33    | ADC1_CH5     | Analog input
+Potentiometer (SIG / wiper)     | GPIO36    | ADC1_CH0/VP  | Input-only pin
+Sensor VCC rails                | 3V3       | Power        | 3.3 V max ONLY
+Sensor GND rails                | GND       | Ground       | Common reference
+
+Hardware Notes:
+- All five inputs use ADC1 (not ADC2) so analog sampling stays reliable even if
+  Wi-Fi is enabled on the ESP32.
+- GPIO34, GPIO35, and GPIO36 are input-only pins with no internal pull-up or
+  pull-down resistors.
+- Never connect 5 V directly to an ESP32 ADC pin; keep all sensor output
+  signals within the 0 V to 3.3 V safe input range.
+
+--------------------------------------------------------------------------------
+4. SIGNAL PROCESSING & SERIAL PLOTTER DESIGN
+--------------------------------------------------------------------------------
+A. Calibrated Millivolt Readings
+   - Raw ESP32 ADC counts (0-4095) are slightly non-linear and vary per chip.
+   - Using analogReadMilliVolts(pin) applies ESP32 eFuse calibration data
+     (commonly paired with ADC_11db attenuation) to report calibrated voltage
+     in millivolts (mV) rather than uncalibrated counts.
+
+B. Rolling-Average Noise Filtering
+   - A fixed-size circular buffer stores the most recent N samples per channel.
+   - Each loop subtracts the oldest sample, adds the newest sample, and divides
+     by N to output a smoothed moving average.
+   - Comparing raw vs. filtered values demonstrates how random jitter is
+     reduced, while larger N values trade a bit of responsiveness for smoother
+     curves.
+
+C. Joystick Dead Zones
+   - Because of spring tolerance and small voltage jitter, a resting joystick
+     seldom sits at an exact fixed midpoint (nominally near 1650 mV on a 3.3 V
+     rail).
+   - If |reading - center| <= deadZoneThreshold, the centered offset is clamped
+     to 0 so minor noise does not cause unwanted drift or phantom motion.
+
+D. Live Serial Plotter Graphs
+   - Formatted, labeled numeric lines are printed over Serial (e.g., 115200
+     baud) so the Arduino/Wokwi Serial Plotter can graph live traces (raw vs.
+     filtered, joystick X/Y, LDR, NTC, and potentiometer) in real time.
+
+--------------------------------------------------------------------------------
+5. MILESTONES & VERIFICATION CHECKLIST
+--------------------------------------------------------------------------------
+[x] Build / wire ESP32 circuit in Wokwi with actual ADC1 pin mapping:
+    Joystick X GPIO34, Joystick Y GPIO35, LDR GPIO32, NTC GPIO33, Pot GPIO36
+[x] Publish public Wokwi link:
+    https://wokwi.com/projects/484657495877570561
+[x] Update /embedded page on existing Homework 9 Flask website
+[x] Update fourth home-page card/button on / linking to /embedded
+[x] Preserve existing /game, /portfolio, /api, /Homework_7, and API endpoints
+[x] Add real Wokwi simulation screenshot at:
+    CS_CRP/Homework_9/embedded/screenshot.jpg
+
+--------------------------------------------------------------------------------
+6. ACADEMIC HONESTY NOTE
+--------------------------------------------------------------------------------
+No screenshots or hardware/Serial Plotter measurements have been fabricated.
+The displayed image is the student's real capture saved at
+CS_CRP/Homework_9/embedded/screenshot.jpg.
